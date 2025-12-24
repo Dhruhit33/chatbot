@@ -1,7 +1,7 @@
 const sendCheatBtn = document.getElementById('sendCheatBtn');
 const cheatCodeInput = document.getElementById('cheatCodeInput');
 const chatBox = document.getElementById('chatBox');
-const API_KEY = "8bcb1af670634753a52caabfce0e50c2";
+const API_KEY = "Your API Key";
 
 let userMessage;
 
@@ -36,7 +36,7 @@ const generateApiResponse = async (userMessage, incomingElement) => {
     try {
         const response = await fetch(`${baseUrl}/chat/completions`, requestOptions);
         const data = await response.json();
-        console.log(data); // Check full API response
+        console.log(data); 
         incomingElement.querySelector("p").textContent = data.choices[0].message.content;
     } catch (error) {
         incomingElement.querySelector("p").textContent = "Error: " + error.message;
@@ -71,3 +71,4 @@ cheatCodeInput.addEventListener("input", () => {
 });
 
 sendCheatBtn.addEventListener('click', handleCheatCode);
+
